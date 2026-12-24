@@ -43,7 +43,7 @@ function SkillList({ duplicate = false }: { duplicate?: boolean }) {
 
 export function SkillsMarquee() {
   return <section id="skills" className="skills-section" aria-labelledby="skills-title">
-    <div className="section-heading"><h2 id="skills-title">Skills & Tools</h2><span className="skills-count">{skills.length} selected</span></div>
+    <div className="section-heading"><h2 id="skills-title">Skills & Tools</h2></div>
     <div className="skills-marquee" role="region" aria-label="Skills and tools">
       <div className="skills-marquee-track"><SkillList /><SkillList duplicate /></div>
     </div>

@@ -61,7 +61,7 @@ export const siteIdentity = {
   school: "University of British Columbia",
   location: "Vancouver, BC",
   nextStep: "Applying to the Mechatronics Option",
-  availability: "Open to 2026–27 co-op and hardware design opportunities",
+  availability: "Seeking 4, 8, or 12 month co-op opportunities starting May 2027",
 } as const;
 
 const legacyProjects: ProjectCaseStudy[] = [

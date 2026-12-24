@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-24",
+  "updatedAt": "2026-12-24",
   "selfReportedSkills": [
     "GD&T",
     "DFMA",
@@ -15,8 +15,8 @@
       "timeframe": "Sep 2026–present",
       "status": "in-progress",
       "public": true,
-      "summary": "Joined UBC Solar's vehicle dynamics team and began evaluating suspension-rocker concepts in ANSYS FEA. Aluminum and carbon-fibre options remain under consideration.",
-      "disclosure": "Current student design-team role. Rocker concepts and material choices are in progress; no final design, manufactured part, or validated performance result is claimed.",
+      "summary": "Joined UBC Solar's vehicle dynamics team and began evaluating suspension-rocker concepts in ANSYS FEA. Aluminum and carbon-fibre options remain under consideration. Machined spacers for the previous-generation rockers to a 0.01 mm tolerance.",
+      "disclosure": "Current student design-team role. Rocker concepts and material choices are in progress; no final design, manufactured new rocker, or validated performance result is claimed.",
       "website": "https://www.ubcsolar.com/",
       "logo": {
         "src": "/media/brand/ubc-solar-logo.png",
@@ -112,8 +112,8 @@
       "timeframe": "2026–present",
       "status": "in-progress",
       "public": true,
-      "summary": "Developing the Echo acoustic-sensing prototype across SolidWorks enclosure design, six-channel audio capture, Python model evaluation, direction finding, and operator views.",
-      "disclosure": "Early-stage Sonous Systems work. Offline classifier results are measured; quantitative field detection and localization performance remain unverified.",
+      "summary": "Co-founded Sonous Systems and lead the development of Echo, an acoustic sensor for small drones: enclosure design, 8-channel capture, detection model, array simulation and field tests.",
+      "disclosure": "Early-stage work. Classifier results are offline, and field detections are test observations. Range and localization accuracy are not yet validated.",
       "website": "https://sonous.ca/",
       "logo": {
         "src": "/media/brand/sonous-logo.png",
@@ -123,7 +123,7 @@
         {
           "id": "sonous-echo-development",
           "title": "Echo acoustic sensing",
-          "summary": "Designed the node enclosure and built the audio-data and evaluation pipeline; field validation remains in progress.",
+          "summary": "Designed the node enclosure and built the audio-data and evaluation pipeline; field-tested at JIFX 27-1, with validation still in progress.",
           "image": {
             "src": "/media/projects/sonous/site-poster.jpg",
             "alt": "Echo acoustic sensing node and mobile rover concept"
@@ -144,14 +144,16 @@
       "cardSummary": "Evaluating aluminum and carbon-fibre suspension-rocker concepts through ANSYS FEA.",
       "summary": "Started suspension-rocker development for UBC Solar's vehicle dynamics team. Aluminum and carbon-fibre options are being compared; the design has not been selected or built.",
       "goal": "Reduce rocker mass while preserving the strength, stiffness, wheel-to-shock load path, and intended suspension motion ratio.",
-      "built": "Current work: generate and compare front rocker concepts, including a D1 aluminum twin-plate option modeled in CAD, then evaluate candidate geometries with ANSYS FEA against suspension loads and packaging requirements.",
-      "result": "Material selection and geometry validation are in progress; manufacturing and physical testing have not started.",
+      "built": "Current work: generate and compare front rocker concepts, including a D1 aluminum twin-plate option modeled in CAD, then evaluate candidate geometries with ANSYS FEA against suspension loads and packaging requirements. Separately, machined spacers for the team's previous-generation rockers on a lathe and mill.",
+      "result": "Machined spacers for the previous-generation rockers to a 0.01 mm tolerance. For the new rocker, material selection and geometry validation are in progress; manufacturing and physical testing have not started.",
       "skills": [
         "ANSYS FEA",
         "suspension design",
         "mechanical design",
         "material comparison",
-        "vehicle dynamics"
+        "vehicle dynamics",
+        "lathe",
+        "milling"
       ],
       "verifiedFacts": [
         "Joined the UBC Solar vehicle dynamics team in September 2026.",
@@ -159,7 +161,8 @@
         "Aluminum and carbon-fibre options are under consideration; no material has been selected.",
         "Different rocker designs are currently being evaluated with ANSYS FEA.",
         "No completed rocker, measured mass saving, or validated performance result is claimed.",
-        "The supplied front_D1_aluminium_twin_plates STEP model documents an aluminum twin-plate front rocker concept under consideration, not a selected or manufactured design."
+        "The supplied front_D1_aluminium_twin_plates STEP model documents an aluminum twin-plate front rocker concept under consideration, not a selected or manufactured design.",
+        "Machined spacers for UBC Solar's previous-generation suspension rockers to a 0.01 mm tolerance using a lathe and mill."
       ],
       "images": [
         {
@@ -391,45 +394,52 @@
       "timeframe": "Independent team project · 2026",
       "status": "in-progress",
       "public": true,
-      "cardSummary": "Designing Echo acoustic sensing nodes and a mobile rover concept, from enclosure CAD and embedded audio to classification, bearing estimates, and operator views.",
-      "summary": "At Sonous Systems, I work on Echo: an acoustic drone-sensing platform spanning the sensing-node enclosure, embedded capture and detection software, bearing and multi-node concepts, and operator interfaces. The current Sonous site also introduces Mobile Echo, a rover concept that carries the node to a listening position.",
+      "cardSummary": "An acoustic node that hears small drones and reports their direction, from enclosure and custom electronics to the detection model and field tests.",
+      "summary": "Echo is an acoustic sensor from Sonous Systems, which Chiune co-founded and leads as CTO. It listens for small drones and reports a bearing. Mobile Echo is a rover concept that drives the node to a listening position, stops its motors and listens.",
       "goal": "Make an acoustic sensor that one person could place in a useful location, detect small drones by sound, report a bearing, and communicate uncertainty. The node must package microphones and electronics for deployment; the mobile concept must stop its own drive noise before listening.",
-      "built": "Designed the Echo node assembly in SolidWorks and worked through enclosure packaging, microphone placement, and internal component arrangement. On the software side, built a traceable audio dataset and leakage-aware evaluation pipeline, implemented six-channel prototype capture and raw-channel direction finding, and developed GPS/PPS-aware node messages, local-coordinate bearing fusion, and dashboard concepts. The new Sonous site presents a sealed four-microphone product direction and Mobile Echo rover imagery; that product description is distinct from the six-channel development prototype.",
-      "result": "An offline, license-safe YAMNet classification head reached 0.900 F1, 0.925 balanced accuracy, and 0.984 ROC-AUC across 90 out-of-fold recordings. The enclosure CAD and operator concepts show the intended system architecture. The Sonous site now presents fixed Echo and Mobile Echo concepts; quantitative field detection and localization performance are still unverified.",
+      "built": "Designed the Echo enclosure in SolidWorks, covering microphone placement, internal packaging, service access and mounting. Directed Raspberry Pi bench tests with 8-channel raw audio at 48 kHz, a three-class classifier and separate direction finding. Specified an acoustic propagation model to compare three array layouts. Developing a mixed-signal board for a custom 8-microphone array.",
+      "result": "Detections were observed at 100 to 200 m in recent field tests of the custom microphone array (reported by Chiune, not a validated range). Echo was field-tested at JIFX 27-1 in Camp Roberts, California. Offline, the PANNs CNN14 classifier reached 0.914 ROC-AUC for electric rotors and 0.67 macro F1 on 5,354 held-out windows; false alarms are still too frequent for deployment.",
       "skills": [
-        "Python",
-        "YAMNet",
-        "PANNs/CNN14",
-        "digital signal processing",
-        "acoustic localization",
+        "SolidWorks",
+        "enclosure design",
         "Raspberry Pi",
-        "ReSpeaker",
-        "GPS/PPS",
-        "sensor fusion",
-        "geospatial mapping",
-        "experimental design",
-        "data provenance"
+        "8-channel audio capture",
+        "Python",
+        "PANNs CNN14",
+        "digital signal processing",
+        "direction finding",
+        "acoustic simulation",
+        "mixed-signal PCB design",
+        "field testing"
       ],
       "verifiedFacts": [
+        "Chiune is Co-Founder and Chief Technical Officer of Sonous Systems.",
+        "Detections at 100 to 200 m were observed during recent prototype field tests of the custom microphone array (reported by Chiune; not a validated range).",
+        "Raspberry Pi bench tests captured 8 channels of raw audio at 48 kHz. Model inference took 0.256 to 0.363 s per 1 s clip in bench replay.",
+        "A mixed-signal PCB for a custom 8-microphone array is in development, with an op-amp front end, IMU and GPS interfaces and a geophone input.",
+        "An acoustic propagation model using ISO 9613-1 absorption, ground reflection and background noise compares three candidate array layouts; its repository documents 26 physics checks.",
+        "Won the Next Stage Award at UBC BizTech KickStart 2026.",
+        "Selected for Cohort 2 of Alacrity Canada's ARC Lab.",
+        "Secured $3,500 from the UBC Innovative Projects Fund.",
         "The source-traceable data pipeline covers 2,090 audio clips and 1,614 leakage groups.",
-        "A license-safe YAMNet classification head was evaluated with five-fold leakage-aware cross-validation.",
-        "Across 90 out-of-fold recordings, it reached 0.900 F1, 0.925 balanced accuracy, and 0.984 ROC-AUC.",
         "A separate standardized benchmark covered 2,292 unique clips with no missing files.",
         "The license-safe CC0 arm of that benchmark reached 0.9329 ROC-AUC and 0.2592 recall at a false-positive rate of at most 2%.",
         "A research-only arm reached 0.9548 ROC-AUC and 0.6392 recall at a false-positive rate of at most 2%, but includes non-commercially licensed audio and must not be presented as a commercial model.",
-        "Initial PANNs/CNN14 baselines produced excessive false alarms and are not field-ready.",
         "Six-channel audio capture, raw-channel direction finding, GPS/PPS-aware messages, robust local-ENU bearing fusion, and operator mapping are implemented in software.",
         "The three-node fusion visual is a synthetic software demonstration, not a field result or measured localization-accuracy claim.",
         "Sonous Systems is the startup name and Echo is the product name.",
         "ECHO stands for Early Counter-drone Hearing Outpost.",
         "The selected SolidWorks enclosure design is intended for each Echo sensing node; enclosure production remains in progress.",
         "The dashboard concept includes a main operator view and small circular layouts intended for watches and other accessible devices; deployment remains planned.",
-        "The mobile physical node is practically finished and is entering field testing with encouraging early results.",
-        "Two stationary nodes are being built, and triangulation software is under development to complete the three-node prototype.",
-        "Quantitative field calibration and final field validation remain incomplete; no measured localization-accuracy claim has been established.",
         "The current Sonous website describes Echo as a sealed four-microphone node that listens, classifies, and reports a bearing.",
         "The current Sonous website introduces Mobile Echo as a rover carrying the same node; it halts before listening so its own drive noise does not mask incoming sound.",
-        "The supplied local as2-node-v9-assembly STEP file contains the Echo node enclosure assembly for an interactive CAD view."
+        "The supplied local as2-node-v9-assembly STEP file contains the Echo node enclosure assembly for an interactive CAD view.",
+        "The current Layer A model is a frozen PANNs CNN14 backbone with a 256-unit multilayer perceptron and three classes: no target, piston engine, electric rotor.",
+        "On 5,354 held-out one-second windows it reached 0.914 one-vs-rest ROC-AUC for electric rotors and 0.67 macro F1, with 71 to 73 percent recall per class (source: chiunehonda/yamnet-audio-classifier, drone_detector/artifacts/sonous_layer_a/v1/metrics/layerA_multiclass.json).",
+        "The same model did not pass the project's deployment gate; offline event-level tests gave roughly 100 to 220 false alarms per hour.",
+        "Echo was field-tested at JIFX 27-1 in Camp Roberts, California.",
+        "A separate early prototype flight test on 14 August 2026 recorded acoustic detection at approximately 30 m.",
+        "Quantitative field calibration is incomplete; no measured localization-accuracy claim has been established."
       ],
       "images": [
         {
@@ -480,14 +490,14 @@
           "caption": "Single-node software demonstration using test data; not a field-performance result."
         },
         {
-          "src": "/media/projects/sonous/cross-validation-fold-variability.png",
-          "alt": "Cross-validation fold-by-fold performance variability for the acoustic classifier",
-          "caption": "Five-fold leakage-aware software evaluation; not a field-performance result."
+          "src": "/media/projects/sonous/echo-field-day.webp",
+          "alt": "Echo sensing node sitting low in dry grass under a blue sky",
+          "caption": "Echo node in the field at Camp Roberts, California."
         },
         {
-          "src": "/media/projects/sonous/cross-validation-confusion-matrices.png",
-          "alt": "Cross-validation confusion matrices for the acoustic classifier",
-          "caption": "Out-of-fold software evaluation of the license-safe YAMNet head; not a field-performance result."
+          "src": "/media/projects/sonous/echo-field-sunset.webp",
+          "alt": "Echo sensing node alone in an open field at sunset",
+          "caption": "The node set out at sunset during the same field trip."
         }
       ],
       "links": [
@@ -761,6 +771,103 @@
           "src": "/media/projects/robot-arm/robot-arm-handle-redesign.webp",
           "alt": "CAD view of the robot arm handle redesign in progress",
           "caption": "Handle concept under iteration; final geometry has not been selected."
+        }
+      ]
+    },
+    {
+      "id": "maglev",
+      "title": "MagLev",
+      "category": "mechatronics",
+      "categoryLabel": "Mechatronics",
+      "timeframe": "MECH 220, UBC Mechanical Engineering",
+      "status": "completed",
+      "public": true,
+      "cardSummary": "A desktop magnetic levitation device, machined, fabricated, soldered and tuned by hand. It held levitation for 24 hours.",
+      "summary": "A desktop device that holds a miniature UBC Engineering Cairn in mid-air under an electromagnet, using an analog control loop with no microcontroller. Chiune machined the aluminum, fabricated the sheet metal enclosure, soldered the board and tuned the loop.",
+      "goal": "Hold a magnet steady in mid-air, a system that is unstable without constant correction.",
+      "built": "Machined the aluminum coil mount and board stand on the lathe, mill, drill press and CNC router to the drawing tolerances. Cut the sheet metal enclosure on the waterjet, bent it on the press brake and joined it with the spot welder. Hand-soldered and tested the analog control board from the schematic, then set gain and offset until the cairn hovered steadily.",
+      "result": "The finished device held the cairn in the air for 24 hours.",
+      "skills": [
+        "lathe",
+        "mill",
+        "CNC router",
+        "drill press",
+        "waterjet cutting",
+        "press brake",
+        "spot welding",
+        "sheet metal",
+        "fits and tolerances",
+        "soldering",
+        "analog circuits",
+        "op-amps",
+        "control loop tuning"
+      ],
+      "verifiedFacts": [
+        "Held levitation for 24 hours (confirmed by Chiune, 24 December 2026).",
+        "Machined the aluminum coil mount and board stand on the lathe, mill, drill press and CNC router, to the drawing tolerances (confirmed by Chiune).",
+        "Made the sheet metal enclosure with the waterjet, press brake and spot welder (confirmed by Chiune).",
+        "Hand-soldered and tested the analog control board from the schematic (confirmed by Chiune).",
+        "Tuned the gain and offset of the control loop until the cairn hovered steadily (confirmed by Chiune).",
+        "The course device senses position with a Hall effect sensor, compares it with a set point using op-amps, and corrects the coil current through a transistor. There is no microcontroller.",
+        "Good tolerances on the machined parts. No measured tolerance is stated."
+      ],
+      "images": [
+        {
+          "src": "/media/case/maglev-front.webp",
+          "alt": "Miniature Engineering Cairn held in mid-air below the electromagnet of the MagLev device",
+          "caption": "The cairn held below the electromagnet."
+        },
+        {
+          "src": "/media/case/maglev-desk.webp",
+          "alt": "Finished MagLev device on a desk",
+          "caption": "The finished device."
+        }
+      ]
+    },
+    {
+      "id": "sparky-scout",
+      "title": "Sparky Scout",
+      "category": "mechatronics",
+      "categoryLabel": "Robotics",
+      "timeframe": "Team project · Oct 2026",
+      "status": "in-progress",
+      "public": true,
+      "cardSummary": "A robot car, campus map and phone app designed to lead students to classrooms at SFU Burnaby.",
+      "summary": "A team-built robot car designed to lead students to classrooms at SFU Burnaby. Students choose a room in a phone app and follow the car.",
+      "goal": "Lead a student from anywhere on campus to a classroom door.",
+      "built": "Chiune worked on the chassis and electronics, the stereo camera housing, camera recording and testing, and the phone app. The team's software uses ROS 2 Jazzy, Nav2 and RTAB-Map, with a route graph built from SFU's public floor data.",
+      "result": "In progress. In the first simulation audit the planner completed 7 of 8 trips and stopped about half a metre from the door. Autonomous driving on the real car is not claimed.",
+      "skills": [
+        "ROS 2",
+        "stereo vision",
+        "electronics",
+        "app design",
+        "robot testing"
+      ],
+      "verifiedFacts": [
+        "Chiune worked on the chassis and electronics, the stereo camera housing, camera recording and testing, and the phone app (confirmed by Chiune, 24 December 2026).",
+        "Built on a stock RC car with Ackermann steering, with two webcams as a stereo pair (docs/superpowers/specs/2026-10-03-campus-guide-design.md in chiunehonda/SparkScout).",
+        "The route graph holds 1,923 destinations across three buildings; the car can reach 96 of 98 classrooms in it (maps/build_report.txt).",
+        "The first simulation audit completed 7 of 8 trips, stopping about 0.5 m from the door (docs/superpowers/audits/2026-10-03-software-audit.md).",
+        "Navigation software and the route graph were team work, led by Alex Liu.",
+        "Navigation was tested in simulation. Autonomous driving on the real car is not claimed."
+      ],
+      "images": [
+        {
+          "src": "/media/case/sparky-car.webp",
+          "alt": "Sparky Scout's RC car chassis with its electronics fitted",
+          "caption": "The chassis with its electronics fitted."
+        },
+        {
+          "src": "/media/case/sparky-box.webp",
+          "alt": "Sparky Scout's stereo camera housing on a workbench",
+          "caption": "Stereo camera housing on the bench."
+        }
+      ],
+      "links": [
+        {
+          "label": "View the code on GitHub",
+          "href": "https://github.com/chiunehonda/SparkScout"
         }
       ]
     }
