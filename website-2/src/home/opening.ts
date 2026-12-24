@@ -10,7 +10,7 @@ const every = [
   ["solar", "Suspension rocker", "UBC Solar", "50% 50%", "film"],
   ["arm", "Robot arm", "SO-101 build", "42% 50%", "clip"],
   ["sparky", "Sparky Scout", "Campus guide robot", "50% 50%", "clip"],
-  ["maglev", "MagLev", "Levitating device", "50% 50%", "photo"],
+  ["maglev", "MagLev", "Levitating device", "31% 50%", "clip"],
 ] as const;
 const shots = every.filter(([id]) => leads.some((p) => p.id === id));
 // How long each project stays. The same for all of them.
@@ -27,7 +27,7 @@ h1.setAttribute("aria-label", "Chiune Honda");
 
 const plates = shots.map(([id, , , at, kind]) => {
   const el = document.createElement("div");
-  el.className = "shot";
+  el.className = id === "maglev" ? "shot bright" : "shot";
   el.style.backgroundImage = `url(/media/home/${id}-s.webp)`;
   el.style.backgroundPosition = at;
   const img = new Image();

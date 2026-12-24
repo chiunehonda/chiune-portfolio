@@ -25,7 +25,7 @@ export const projects: Project[] = ([
   { id: "solar", record: "ubc-solar-suspension-rockers", name: "Suspension rocker", line: "An aluminum twin-plate concept for a solar car.", note: "UBC Solar", skills: "dms", film: "once", lead: true },
   { id: "arm", record: "so-101-robot-arm", name: "Robot arm", line: "An SO-101 arm, assembled, wired and run from Python.", note: "SO-101 build", skills: "re", film: "loop", at: "60% 50%", lead: true },
   { id: "sparky", record: "sparky-scout", name: "Sparky Scout", line: "A robot car designed to lead students to class.", note: "Campus guide robot", skills: "re", film: "loop", at: "50% 70%", tileAt: "50% 75%", lead: true },
-  { id: "maglev", record: "maglev", name: "MagLev", line: "A small model held in mid-air for 24 hours by a circuit I built.", note: "Levitating device", skills: "dme", lead: true },
+  { id: "maglev", record: "maglev", name: "MagLev", line: "A small model held in mid-air for 24 hours by a circuit I built.", note: "Levitating device", skills: "dme", film: "loop", at: "31% 50%", lead: true },
   { id: "v6", record: "v6-engine", name: "V6 engine", line: "An engine assembly with linked pistons, crankshaft and valves.", note: "CAD assembly", skills: "d" },
   { id: "radiator", record: "radiator-conjugate-heat-transfer", name: "Radiator heat transfer", line: "A simulation of heat moving from coolant to air.", note: "ANSYS Fluent study", skills: "s" },
   { id: "hydro", record: "hydroelectric-generator", name: "Hydroelectric generator", line: "A spoon turbine and gearbox that lit an LED.", note: "Turbine and gearbox prototype", skills: "d" },

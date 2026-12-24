@@ -244,3 +244,5 @@ footer{display:flex;justify-content:space-between;margin-top:clamp(64px,9vw,130p
 @media(max-width:760px){.about .seek{font-size:clamp(20px,5.9vw,26px)}.about .who{margin:8px 0 16px;font-size:14px;max-width:none}.shade{background:linear-gradient(#08080880,#08080826 18%,#0a0a0a00 30%,#0a0a0a00 40%,#0a0a0a 60%)}}
 @media(max-width:760px) and (max-height:720px){.about .who [lang=ja]{display:none}.shade{background:linear-gradient(#08080880,#0a0a0a00 24%,#0a0a0acc 38%,#0a0a0a 56%)}}.wide-tile img{object-position:40% 38%!important}
 @media(max-width:760px){.row.many figure{flex:1 1 calc(50% - 5px);max-width:calc(50% - 5px)}}
+/* The MagLev was filmed against white blinds; dimmed so the name reads over it. */
+.shot.bright{filter:brightness(.62)}
