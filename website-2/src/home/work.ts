@@ -1,7 +1,7 @@
 // The Projects page: one full-screen picture per project. A case study opens as a full page.
 const urls = new Map<string, Promise<string>>();
 // The CAD films also come at 1440p for screens with more than 1920 real pixels across.
-const SHARP = new Set(["subc", "solar"]);
+const SHARP = new Set(["subc", "star", "solar"]);
 const sharp = Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio > 2000 && innerWidth > 900;
 export const filmUrl = (id: string) => {
   if (!urls.has(id)) urls.set(id, (async () => {
