@@ -145,14 +145,14 @@ const fit = () => {
 };
 const ROLL = "cubic-bezier(.6,0,.3,1)";
 // Light and dark pictures take turns, so every change reads.
-const rolls = ["maglev", "star", "echo", "arm", "subc"].flatMap((id) => shots.filter((s) => s[0] === id).map((s) => [id, s[1]]));
-// The reel moves one picture at a time and stops on each, so every name can be read.
-const MOVE = 600, REST = 550, TURN_MS = (rolls.length - 1) * MOVE + (rolls.length - 2) * REST;
-const TURN = Array.from({ length: 201 }, (_, n) => {
-  const at = (n / 200) * TURN_MS, step = Math.min(rolls.length - 2, Math.floor(at / (MOVE + REST)));
-  const t = Math.min(1, (at - step * (MOVE + REST)) / MOVE);
-  return (step + (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)) / (rolls.length - 1);
-});
+const rolls = ["maglev", "star", "echo", "solar", "arm", "sparky", "subc"].flatMap((id) => shots.filter((s) => s[0] === id).map((s) => [id, s[1]]));
+// The reel's position over time, 0 to 1. Speed rises, holds, then dies away slowly.
+const TURN = (() => {
+  const N = 110, speed = (x: number) => x < 0.26 ? x / 0.26 : x < 0.5 ? 1 : ((1 - x) / 0.5) ** 1.7, sum = [0];
+  for (let i = 1; i <= N; i++) sum.push(sum[i - 1] + speed((i - 0.5) / N));
+  const steps = rolls.length - 1;
+  return sum.map((v) => { const q = (v / sum[N]) * steps, whole = Math.min(steps, Math.floor(q + 1e-9)), f = Math.max(0, q - whole), soft = f * f * (3 - 2 * f); return (whole + 0.45 * f + 0.55 * soft) / steps; });
+})();
 const reel = $("#reel"), caption = $("#caption");
 // The name stands behind the reel, lit only by the pictures turning in front of it.
 const ghost = $("#ghost"), spill = $("#spill");
@@ -226,8 +226,9 @@ async function intro() {
   ghost.hidden = false;
   ghost.style.setProperty("--y", `${mid}px`);
   shadows.forEach(({ w }, i) => { w.style.fontSize = `${size}px`; w.style.left = `${from[i].x}px`; w.style.top = `${from[i].y - size / 2}px`; });
-  // In order: the name alone, the window, one project at a time, the gearbox filling the screen, then the text.
-  const long = 1400, lift = 750, holdFirst = 1700, turn = TURN_MS, opens = holdFirst + turn + 450;
+  const long = 1150;
+  // One continuous turn: it gathers speed, slows a little at every picture, and glides onto the gearbox.
+  const holdFirst = 380, turn = 2200, opens = holdFirst + turn + 60;
   const play = (el: Element, frames: Keyframe[] | PropertyIndexedKeyframes, o: KeyframeAnimationOptions) => running.push(el.animate(frames, { fill: "backwards", ...o }));
   filming = false;
   const land = plates[FIRST].film;
@@ -242,13 +243,13 @@ async function intro() {
     play(w, { opacity: [0, 1] }, { delay: opens + 180, duration: 620, easing: "ease-in-out" });
     play(shadow, { transform: path.map((p) => `translate(${dx * p.x}px,${dy * p.y}px) scale(${1 + (1 / k - 1) * p.x})`) }, { delay: opens, duration: long, fill: "forwards" });
     // The letters come out of the dark from the window outwards.
-    all.forEach((l, n) => play(l, { opacity: [0, 1], filter: ["blur(14px)", "blur(0)"] }, { delay: 120 + Math.abs(n - (all.length - 1) / 2) * 90, duration: 800, easing: "ease-in-out" }));
+    all.forEach((l, n) => play(l, { opacity: [0, 1], filter: ["blur(14px)", "blur(0)"] }, { delay: 120 + Math.abs(n - (all.length - 1) / 2) * 90, duration: 900, easing: "ease-in-out" }));
   });
   play(scene, { transform: [`scale(${s})`, "none"] }, { delay: opens, duration: long, easing: OPEN_EASE });
-  play(scene, { clipPath: ["inset(50% 0 50% 0)", "inset(0)"] }, { delay: lift, duration: 600, easing: SETTLE });
+  play(scene, { clipPath: ["inset(50% 0 50% 0)", "inset(0)"] }, { duration: 480, easing: SETTLE });
   play(shade, { opacity: [0, 1] }, { delay: opens + 250, duration: long - 250, easing: "ease-in-out" });
-  play($(".top"), { opacity: [0, 1] }, { delay: opens + long - 100, duration: 500 });
-  document.querySelectorAll(".rise").forEach((el, i) => play(el, { opacity: [0, 1], transform: ["translateY(12px)", "none"], filter: ["blur(3px)", "blur(0)"] }, { delay: opens + long - 100 + i * 70, duration: 600, easing: SETTLE }));
+  play($(".top"), { opacity: [0, 1] }, { delay: opens + long - 250, duration: 450 });
+  document.querySelectorAll(".rise").forEach((el, i) => play(el, { opacity: [0, 1], transform: ["translateY(12px)", "none"], filter: ["blur(3px)", "blur(0)"] }, { delay: opens + long - 380 + i * 40, duration: 500, easing: SETTLE }));
   reel.hidden = caption.hidden = false;
   caption.style.top = `${H / 2 + (small ? H * 0.14 : H / 2) * s + (small ? 14 : 18)}px`;
   const cells = [...reel.children] as HTMLElement[], names = [...caption.children] as HTMLElement[];
@@ -261,7 +262,7 @@ async function intro() {
   });
   // The light on the letters travels with the pictures.
   play(spill, { transform: TURN.map((p) => `translateY(${(-100 * p * last / rolls.length).toFixed(2)}%)`) }, { delay: holdFirst, duration: turn, fill: "both" });
-  play(caption, { opacity: [0, 1] }, { delay: lift + 250, duration: 450 });
+  play(caption, { opacity: [0, 1] }, { delay: 260, duration: 400 });
   play(caption, { opacity: [1, 0] }, { delay: opens - 40, duration: 260, fill: "forwards" });
   // On a slow connection the window keeps rolling through projects until the film has arrived.
   // Timed by the animations themselves, so the film can never get ahead of the reel.

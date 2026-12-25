@@ -168,7 +168,7 @@ footer{display:flex;justify-content:space-between;margin-top:clamp(64px,9vw,130p
 /* The name behind the reel */
 .ghost{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#0a0a0a}
 .ghost b{position:absolute;display:block;line-height:1;letter-spacing:-.05em;font-weight:500;white-space:nowrap;color:#fff;transform-origin:0 50%}
-.spill{position:absolute;left:0;top:0;width:100%;height:500%;background:0 0/100% 100%;mix-blend-mode:multiply;will-change:transform}
+.spill{position:absolute;left:0;top:0;width:100%;height:700%;background:0 0/100% 100%;mix-blend-mode:multiply;will-change:transform}
 .ghost::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62vw 62vh at 50% var(--y,50%),#0a0a0a80 0,#0a0a0ab3 46%,#0a0a0af2 100%)}
 
 .caption{z-index:1;color:#fff;text-shadow:0 0 14px #0a0a0a,0 0 6px #0a0a0a}
