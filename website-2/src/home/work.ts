@@ -18,6 +18,11 @@ import { categories, count, leads, projects } from "./projects";
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const make = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const page = $("#work"), home = $("#top"), gl = $("#gl"), root = $("#site"), title = $("#title"), media = $("#media"), index = $("#index"), track = $("#track"), brief = $("#brief"), full = $("#full"), drop = $("#drop"), tab = $<HTMLButtonElement>("#tab");
+const groups: [string, string[], HTMLElement][] = [["Mechanical design", ["subc", "star", "solar", "v6"]], ["Robotics and electronics", ["echo", "arm", "sparky", "maglev"]], ["Energy and heat", ["radiator", "hydro"]], ["Software", ["apsc"]]].map(([name, ids]) => {
+  const box = document.createElement("div"), head = document.createElement("h2");
+  box.className = "group"; head.textContent = name as string; box.append(head); $("#picks").append(box);
+  return [name as string, ids as string[], box];
+});
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const away = () => home.hidden;
 
@@ -41,7 +46,6 @@ const views = leads.map((p, i) => {
   const item = make("div", "item"); track.append(item);
   const say = make("div"), read = button("read solid", "Read the case study", () => go(i)); read.classList.add("t-learn"); read.insertAdjacentHTML("beforeend", ARROW); read.setAttribute("aria-label", `Read the ${p.name} case study`);
   say.append(make("p", "", p.line), read); brief.append(say);
-  $("#picks").append(button("", p.name, () => { close(); work.open(p.id); }));
   return { layer, img, film, item, link, say, read };
 });
 function movie(i: number) {
@@ -151,7 +155,7 @@ function openFull(i: number, from?: HTMLVideoElement) {
   c.parts.forEach((q) => {
     const el = make("section", `part size-${q.size ?? "mid"} lay-${q.lay ?? "plain"}`), text = make("div", "text"), pics = q.pics ?? [];
     text.append(make("h2", "", q.h), ...words(q)); el.append(text);
-    if (q.lay === "beside") { el.append(figure(i, pics[0])); if (pics[1]) el.append(row(i, pics.slice(1))); }
+    if (q.lay === "beside" && pics[0]) { el.append(figure(i, pics[0])); if (pics[1]) el.append(row(i, pics.slice(1))); }
     else if (q.lay === "full") { const f = figure(i, pics[0]); f.classList.add("edge"); el.append(f); if (pics[1]) el.append(row(i, pics.slice(1))); }
     else if (q.lay === "compare") { const g = make("div", "versus"); g.append(...pics.map((x) => figure(i, x))); el.append(g); }
     else if (pics.length) el.append(row(i, pics));
@@ -170,6 +174,7 @@ function openFull(i: number, from?: HTMLVideoElement) {
 $("#leave").addEventListener("click", () => { location.hash = "projects"; });
 
 
+groups.forEach(([, ids, box]) => ids.forEach((id) => { const p = projects.find((q) => q.id === id); if (p) box.append(button("", p.name, () => { close(); work.read(p.id); })); }));
 // The Projects tab drops a short list over the page, wherever you are.
 let timer = 0;
 const show = () => { clearTimeout(timer); drop.inert = false; root.classList.add("dropped"); tab.setAttribute("aria-expanded", "true"); };

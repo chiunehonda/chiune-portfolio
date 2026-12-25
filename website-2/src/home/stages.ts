@@ -5,7 +5,7 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 type Triple = [number, number, number];
-export type ModelName = "subc" | "star" | "echo" | "solar";
+export type ModelName = "subc" | "star" | "echo" | "solar" | "arm";
 type StageName = ModelName | "hero";
 
 const { clamp, lerp } = MathUtils;
@@ -23,6 +23,7 @@ export const finish = {
   tan: ["#b7a188", 0.05, 0.62],
   board: ["#3f6a58", 0.2, 0.55],
   gold: ["#c79f52", 1, 0.3],
+  print: ["#dedbd2", 0, 0.62],
   mark: ["#f4f4f4", 0.3, 0.4],
 } as const;
 type Finish = keyof typeof finish;
@@ -79,6 +80,13 @@ export const models: Record<ModelName, ModelSpec> = {
     look: (i) => ([0, 4].includes(i) ? "plate" : i >= 8 ? "dark" : "gold"),
     move: (i) => [0, 0, i === 0 ? 48 : i === 4 ? -48 : i < 4 ? 82 : i < 8 ? -82 : 0],
   },
+  arm: {
+    file: "so101-arm",
+    dir: [1.5, 0.5, 0.75],
+    look: (i) => (i === 0 ? "board" : i === 9 || i === 10 ? "dark" : i < 9 || i === 23 ? "print" : i < 17 ? "dark" : "steel"),
+    // Groups from the base to the jaw: board, base, holders and links, then servos 1 to 6, then cables.
+    move: (i) => ([[0, -38, -25], [0, -38, 0], [0, 0, 0], [0, 41, -11], [0, 82, -11], [0, -16, 0], [0, 8, 25], [0, 82, 22], [0, 82, 47], [0, 82, 82], [0, 105, 82], [30, -16, 0], [30, 8, 25], [30, 41, -25], [30, 82, 22], [33, 82, 47], [33, 82, 82], [0, 0, 0], [0, 41, -11], [0, 82, -11], [0, 82, 47], [0, 82, 47], [0, 82, 47], [0, -38, -14], [0, -16, 0]] as Triple[])[i] ?? [0, 0, 0],
+  },
 };
 
 // Where each object sits in the frame: x and y as a fraction of the view, then size. Yaw runs start to end.
@@ -87,6 +95,7 @@ const frames: Record<StageName, { wide: Triple; tall: Triple; yaw: [number, numb
   subc: { wide: [0.4, 0.54, 0.9], tall: [0.53, 0.3, 0.72], yaw: [0.1, 0.5], ground: "#0a0a0a" },
   star: { wide: [0.55, 0.53, 0.66], tall: [0.62, 0.305, 0.45], yaw: [-0.5, 0.9], ground: "#0a0a0a" },
   echo: { wide: [0.36, 0.58, 0.92], tall: [0.5, 0.36, 0.95], yaw: [-0.15, 0.55], ground: "#0a0a0a" },
+  arm: { wide: [0.4, 0.54, 0.9], tall: [0.5, 0.36, 0.9], yaw: [-0.2, 0.5], ground: "#0a0a0a" },
   solar: { wide: [0.35, 0.56, 0.84], tall: [0.5, 0.37, 1.05], yaw: [-0.5, 0.5], ground: "#0a0a0a" },
 };
 

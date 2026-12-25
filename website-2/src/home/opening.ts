@@ -1,4 +1,4 @@
-import { leads } from "./projects";
+import { projects } from "./projects";
 import { work, away, filmUrl } from "./work";
 
 // Order matches the page. The window flips through them and lands on the first.
@@ -11,8 +11,12 @@ const every = [
   ["arm", "Robot arm", "SO-101 build", "42% 50%", "clip"],
   ["sparky", "Sparky Scout", "Campus guide robot", "50% 50%", "clip"],
   ["maglev", "MagLev", "Levitating device", "31% 50%", "clip"],
+  ["v6", "V6 engine", "CAD assembly", "50% 50%", "photo"],
+  ["radiator", "Radiator", "Heat transfer study", "50% 50%", "photo"],
+  ["hydro", "Hydro generator", "Turbine prototype", "50% 50%", "photo"],
+  ["apsc", "APSC 101", "Study system", "50% 0%", "photo"],
 ] as const;
-const shots = every.filter(([id]) => leads.some((p) => p.id === id));
+const shots = every.filter(([id]) => projects.some((p) => p.id === id));
 // How long each project stays. The same for all of them.
 const HOLD = 3200, WIPE = 700;
 const FIRST = 0;
@@ -27,8 +31,8 @@ h1.setAttribute("aria-label", "Chiune Honda");
 
 const plates = shots.map(([id, , , at, kind]) => {
   const el = document.createElement("div");
-  el.className = id === "maglev" ? "shot bright" : "shot";
-  el.style.backgroundImage = `url(/media/home/${id}-s.webp)`;
+  el.className = id === "maglev" ? "shot bright" : id === "apsc" ? "shot framed" : "shot";
+  if (id !== "apsc") el.style.backgroundImage = `url(/media/home/${id}${["v6", "radiator", "hydro", "apsc"].includes(id) ? "" : "-s"}.webp)`;
   el.style.backgroundPosition = at;
   const img = new Image();
   img.alt = ""; img.decoding = "async"; img.style.objectPosition = at;
@@ -145,7 +149,7 @@ const fit = () => {
 };
 const ROLL = "cubic-bezier(.6,0,.3,1)";
 // Light and dark pictures take turns, so every change reads.
-const rolls = ["maglev", "star", "echo", "solar", "arm", "sparky", "subc"].flatMap((id) => shots.filter((s) => s[0] === id).map((s) => [id, s[1]]));
+const rolls = ["maglev", "v6", "hydro", "star", "radiator", "echo", "apsc", "solar", "arm", "sparky", "subc"].flatMap((id) => shots.filter((s) => s[0] === id).map((s) => [id, s[1]]));
 // The reel's position over time, 0 to 1. Speed rises, holds, then dies away slowly.
 const TURN = (() => {
   const N = 110, speed = (x: number) => x < 0.26 ? x / 0.26 : x < 0.5 ? 1 : ((1 - x) / 0.5) ** 1.7, sum = [0];
@@ -158,10 +162,10 @@ const reel = $("#reel"), caption = $("#caption");
 const ghost = $("#ghost"), spill = $("#spill");
 spill.style.backgroundImage = "url(/media/home/light.webp)";
 const shadows = [...ghost.querySelectorAll<HTMLElement>("b")].map((w) => { const all = [...w.textContent!].map((c) => { const l = document.createElement("span"); l.className = "l"; l.textContent = c; return l; }); w.replaceChildren(...all); return { w, all }; });
-const rollSrc = (id: string) => `/media/home/${id}${id === "subc" ? "" : "-r"}.webp`;
+const rollSrc = (id: string) => `/media/home/${id}${["subc", "v6", "radiator", "hydro", "apsc"].includes(id) ? "" : "-r"}.webp`;
 rolls.forEach(([id, name]) => {
   const cell = document.createElement("div"), pic = document.createElement("i"), label = document.createElement("span");
-  pic.style.backgroundImage = `url(${rollSrc(id)})`; cell.append(pic); reel.append(cell);
+  pic.style.backgroundImage = `url(${rollSrc(id)})`; if (id === "apsc") cell.className = "framed"; cell.append(pic); reel.append(cell);
   label.textContent = name; caption.append(label);
 });
 const ramp = (v: number, a: number, b: number) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -228,7 +232,7 @@ async function intro() {
   shadows.forEach(({ w }, i) => { w.style.fontSize = `${size}px`; w.style.left = `${from[i].x}px`; w.style.top = `${from[i].y - size / 2}px`; });
   const long = 1150;
   // One continuous turn: it gathers speed, slows a little at every picture, and glides onto the gearbox.
-  const holdFirst = 380, turn = 2200, opens = holdFirst + turn + 60;
+  const holdFirst = 380, turn = 3000, opens = holdFirst + turn + 60;
   const play = (el: Element, frames: Keyframe[] | PropertyIndexedKeyframes, o: KeyframeAnimationOptions) => running.push(el.animate(frames, { fill: "backwards", ...o }));
   filming = false;
   const land = plates[FIRST].film;

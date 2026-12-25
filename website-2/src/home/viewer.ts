@@ -3,7 +3,7 @@ import { discard, light, loadModel, pose, type Loaded, type ModelName } from "./
 
 const up = new Vector3(0, 1, 0);
 /** How much of the frame each model fills. Tall ones need more room. */
-const fill: Record<ModelName, number> = { subc: 1.4, star: 1.08, echo: 1.45, solar: 1.6 };
+const fill: Record<ModelName, number> = { subc: 1.4, star: 1.08, echo: 1.45, solar: 1.6, arm: 1.5 };
 
 /** A model to turn by hand and take apart with the slider. Draws only when something changes. Returns a cleanup function. */
 export function startViewer(box: HTMLElement, name: ModelName): () => void {

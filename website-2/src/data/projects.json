@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "selfReportedSkills": [
     "GD&T",
     "DFMA",
@@ -708,7 +708,7 @@
       "summary": "Built the arm through mechanical assembly, servo wiring, setup, calibration, and Python-based control. Motion tests established a working baseline; the claw and handle are now being redesigned.",
       "goal": "Build and bring up a working arm, verify its commanded motion and telemetry, then use the baseline to guide a stronger, more usable claw design.",
       "built": "Assembled the printed structure and servos, routed and connected the wiring, and calibrated the arm. The software setup used Ubuntu through WSL2, a dedicated LeRobot Python environment, and USB-connected controllers. After establishing a working baseline, began iterating the claw and handle geometry in CAD and running finite element analysis on the revised claw.",
-      "result": "The assembled and calibrated arm completed live motion tests. Claw and handle redesign remain in progress, as does finite element analysis of the revised claw; final redesign performance and validation results have not been established.",
+      "result": "The assembled and calibrated arm completed live motion tests. Claw and handle redesign remain in progress, as does finite element analysis of the revised claw; final redesign performance and validation results have not been established. Teaching the arm by imitation learning is being explored; no dataset or trained policy exists yet.",
       "skills": [
         "robotics",
         "assembly",
@@ -717,13 +717,23 @@
         "finite element analysis",
         "iterative design",
         "wiring",
-        "telemetry"
+        "telemetry",
+        "LeRobot",
+        "serial bus servos",
+        "teleoperation",
+        "Ubuntu / WSL2"
       ],
       "verifiedFacts": [
         "Completed assembly, wiring, setup, calibration, and a working SO-101 robot-arm baseline.",
         "Used Python control, commanded motion tests, and telemetry during bring-up.",
         "Claw-mechanism redesign is in progress.",
-        "Finite element analysis of the revised claw design is in progress; final validation results have not been established."
+        "Finite element analysis of the revised claw design is in progress; final validation results have not been established.",
+        "SO-101 is an open-source arm design. Chiune assembled, configured and ran it with LeRobot 0.6.1 (unmodified) in a Python 3.12 environment on Ubuntu under WSL2.",
+        "Each arm has six Feetech STS3215 bus servos on one serial line; motor IDs 1 to 6 were assigned one motor at a time for both the leader and the follower.",
+        "Both arms were calibrated on 15 August 2026; the saved files hold a homing offset and a minimum and maximum encoder position for each of six motors.",
+        "Reaching a usable calibration took repeated motor setup runs, serial-port permission fixes and several calibration runs per arm (shell history).",
+        "Leader-follower teleoperation runs through LeRobot: the leader's joint positions are read and written as the follower's goal positions.",
+        "Imitation learning (recording teleoperated demonstrations, then training a policy such as ACT) is being explored. No dataset has been recorded and no policy has been trained."
       ],
       "images": [
         {
@@ -842,7 +852,9 @@
         "stereo vision",
         "electronics",
         "app design",
-        "robot testing"
+        "robot testing",
+        "YOLO object detection",
+        "Nav2 simulation"
       ],
       "verifiedFacts": [
         "Chiune worked on the chassis and electronics, the stereo camera housing, camera recording and testing, and the phone app (confirmed by Chiune, 24 December 2026).",
@@ -850,7 +862,11 @@
         "The route graph holds 1,923 destinations across three buildings; the car can reach 96 of 98 classrooms in it (maps/build_report.txt).",
         "The first simulation audit completed 7 of 8 trips, stopping about 0.5 m from the door (docs/superpowers/audits/2026-10-03-software-audit.md).",
         "Navigation software and the route graph were team work, led by Alex Liu.",
-        "Navigation was tested in simulation. Autonomous driving on the real car is not claimed."
+        "Navigation was tested in simulation. Autonomous driving on the real car is not claimed.",
+        "The team ran a YOLOE open-vocabulary detector on three recorded campus walks: 4,777 detections in 2,276 sampled frames. Raw detections include repeats and some mislabels and are not an accuracy score.",
+        "In the first simulation audit, both 275 m trips from the Convocation Mall entrance to AQ 3150 arrived, in about 7.5 minutes, 0.56 m from the door. One trip used an elevator and two doorways and also arrived.",
+        "Simulation ran the real Nav2 servers on the AQ-03 floor map; perception was not exercised in it.",
+        "Perception and simulation software were team work; Chiune recorded the first stereo footage."
       ],
       "images": [
         {
