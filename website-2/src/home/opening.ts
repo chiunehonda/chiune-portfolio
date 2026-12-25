@@ -1,5 +1,5 @@
 import { projects } from "./projects";
-import { work, away, filmUrl } from "./work";
+import { work, away, filmUrl, touch } from "./work";
 
 // Order matches the page. The window flips through them and lands on the first.
 // film = rendered from the real CAD, clip = real footage, photo = photograph.
@@ -55,12 +55,15 @@ const load = (i: number) => {
   if (!film) return Promise.resolve();
   if (!reels.has(i)) reels.set(i, (async () => {
     film.src = await filmUrl(shots[i][0]);
-    if (film.readyState < 3) await new Promise<void>((done) => { film.addEventListener("canplay", () => done(), { once: true }); film.addEventListener("error", () => done(), { once: true }); });
+    // An iPhone is only ready once it has been told to play, so nothing here may wait for it.
+    if (!touch && film.readyState < 3) await new Promise<void>((done) => { setTimeout(done, 9000); film.addEventListener("canplay", () => done(), { once: true }); film.addEventListener("error", () => done(), { once: true }); });
   })());
   return reels.get(i)!;
 };
 const after = (i: number) => { for (let n = 1; n < shots.length; n++) { const k = (i + n) % shots.length; if (plates[k].film) { void load(k); return; } } };
-let waiting: HTMLVideoElement | undefined;
+let waiting: HTMLVideoElement | undefined, late = 0;
+// Whatever happens to a film, the still picture is there and the cycle moves on.
+const giveUp = (film: HTMLVideoElement) => { if (waiting === film) { waiting = undefined; arm(); } };
 const roll = (i: number, again = true) => {
   plates.forEach(({ film }, k) => { if (k !== i) film?.pause(); });
   const { film, img } = plates[i];
@@ -68,12 +71,12 @@ const roll = (i: number, again = true) => {
   if (again) film.style.opacity = "0";
   // The gearbox film is the longest: real speed in the opening, quicker in the cycle so it closes in the same time as the rest.
   const pace = filming ? 1 : 1.7;
-  if (film.paused || again) waiting = film;
+  if (film.paused || again) { waiting = film; clearTimeout(late); late = window.setTimeout(() => giveUp(film), 2000); }
   void load(i).then(() => {
     after(i);
     if (current !== i || stopped) return;
     if (again) { film.currentTime = 0; if (i === FIRST) film.playbackRate = pace; }
-    film.play().catch(() => { if (waiting === film) { waiting = undefined; arm(); } });
+    film.play().catch(() => { if (waiting === film) push(img); giveUp(film); });
   });
 };
 const links = shots.map(([id, title, note], i) => {
@@ -140,7 +143,8 @@ const swap = (next: string, el = pause.firstElementChild as HTMLElement) => {
 };
 if (still) pause.hidden = true;
 pause.addEventListener("click", () => { stopped = !stopped; swap(stopped ? "Play" : "Pause"); if (stopped) plates[current].film?.pause(); else roll(current, false); arm(); });
-document.addEventListener("visibilitychange", arm);
+// Phones pause films when the browser is put away.
+document.addEventListener("visibilitychange", () => { const film = plates[current]?.film; if (!document.hidden && !playing && !stopped && !away() && film?.paused && !film.ended && !waiting) roll(current, false); arm(); });
 
 const fit = () => {
   h1.style.setProperty("--fs", "100px");
@@ -276,7 +280,7 @@ async function intro() {
     const mine = () => playing && take === mineTake;
     if (!mine()) return;
     let ready = false;
-    const got = Promise.race([load(FIRST), new Promise((r) => setTimeout(r, 9000))]).then(() => { ready = true; });
+    const got = Promise.race([load(FIRST), new Promise((r) => setTimeout(r, 2500))]).then(() => { ready = true; });
     await Promise.race([got, new Promise((r) => setTimeout(r, 30))]);
     if (!ready && mine()) {
       const held = running.filter((a) => a.playState === "running");
@@ -297,7 +301,7 @@ async function intro() {
       filming = true; roll(FIRST);
       // The last picture is the film's own first frame, so the reel can go once the film is moving.
       const film = plates[FIRST].film;
-      if (film && film.readyState > 2) film.addEventListener("playing", () => { reel.hidden = true; }, { once: true });
+      if (film) film.addEventListener("playing", () => { reel.hidden = true; }, { once: true });
     }
   }).catch(() => {});
   void full(FIRST);

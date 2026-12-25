@@ -3,7 +3,11 @@ const urls = new Map<string, Promise<string>>();
 // The CAD films also come at 1440p for screens with more than 1920 real pixels across.
 const SHARP = new Set(["subc", "star", "solar"]);
 const sharp = Math.max(innerWidth, innerHeight * 16 / 9) * devicePixelRatio > 2000 && innerWidth > 900;
+// iPhones and iPads load no video data until play() is called, so there a film streams from its own address. Phones get lighter copies of the two large ones.
+export const touch = matchMedia("(pointer: coarse)").matches;
+const LIGHT = new Set(["arm", "sparky"]), small = Math.min(innerWidth, innerHeight) <= 760;
 export const filmUrl = (id: string) => {
+  if (touch) return Promise.resolve(new URL(`/media/home/${id}${small && LIGHT.has(id) ? "-m" : ""}.mp4`, location.href).href);
   if (!urls.has(id)) urls.set(id, (async () => {
     const url = `/media/home/${id}${sharp && SHARP.has(id) ? "-1440" : ""}.mp4`;
     try { const res = await fetch(url); if (!res.ok) throw 0; return URL.createObjectURL(new Blob([await res.blob()], { type: "video/mp4" })); } catch { return url; }
